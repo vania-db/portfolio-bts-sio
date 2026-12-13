@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications — Vania DB | BTS SIO SLAM E5</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/e5-core.css" />
+  <style>
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+    }
+    .cert-slot {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      color: var(--violet-bright);
+    }
+    .cert-logo-box {
+      height: 86px;
+      border-radius: 8px;
+      background: rgba(9, 9, 16, 0.7);
+      border: 1px dashed var(--border-subtle);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0.5rem; overflow: hidden;
+    }
+    .cert-logo-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .cert-title { font-size: 1rem; font-weight: 700; }
+    .cert-issuer { color: var(--text-muted); font-size: 0.85rem; }
+    .cert-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Modale de zoom */
+    .zoom-modal {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(5, 5, 10, 0.9);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.5rem; gap: 1rem;
+    }
+    .zoom-modal.open { display: flex; }
+    .zoom-toolbar { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+    .zoom-stage {
+      max-width: 90vw; max-height: 75vh; overflow: auto;
+      border: 1px solid var(--border-subtle); border-radius: 10px;
+      background: #0d0c18; padding: 1rem;
+    }
+    .zoom-stage img {
+      display: block; max-width: 100%; height: auto;
+      transform-origin: center center; transition: transform 0.15s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="fast-cursor" id="fastCursor" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="index.html">VANIA DB <span>BTS SIO SLAM · E5</span></a>
+    <nav>
+      <a href="parcours.html">Parcours</a>
+      <a href="tableau-synthese.html">Tableau</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="certifications.html" class="active">Certifications</a>
+      <a href="veille-technologique.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" data-lang-btn="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="es">ES</button>
+      <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="page-badge">12 EMPLACEMENTS · ZOOM &amp; ORGANISME</span>
+      <h1>Certifications</h1>
+      <p>12 emplacements prêts pour insérer le logo de chaque certification, agrandir le justificatif avec zoom et accéder au site de l'organisme émetteur.</p>
+    </div>
+
+    <div class="certs-grid" id="certsGrid"></div>
+  </main>
+
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Aperçu zoomé de la certification">
+    <div class="zoom-toolbar">
+      <span id="zoomLabel" style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;"></span>
+      <button type="button" class="btn btn-ghost" id="zoomOut">Zoom -</button>
+      <button type="button" class="btn btn-ghost" id="zoomReset">100%</button>
+      <button type="button" class="btn btn-ghost" id="zoomIn">Zoom +</button>
+      <button type="button" class="btn btn-primary" id="zoomClose">Fermer ✕</button>
+    </div>
+    <div class="zoom-stage">
+      <img id="zoomImg" src="" alt="Certification agrandie" />
+    </div>
+  </div>
+
+  <footer>Vania DB — Portfolio BTS SIO SLAM (Épreuve E5) · Lycée Paul Sabatier, Carcassonne (11)</footer>
+
+  <script src="assets/js/data-certifications.js"></script>
+  <script src="assets/js/e5-ui.js"></script>
+  <script>
+    const certs = window.E5_CERTIFICATIONS || [];
+    const grid = document.getElementById("certsGrid");
+
+    grid.innerHTML = certs.map((c, index) => {
+      const issuerLink = c.issuerUrl
+        ? `<a class="btn btn-ghost" href="${c.issuerUrl}" target="_blank" rel="noopener noreferrer">Organisme ↗</a>`
+        : `<span class="btn btn-ghost" style="opacity:0.5;pointer-events:none;">Lien organisme</span>`;
+
+      return `
+        <article class="cert-card">
+          <div>
+            <div class="cert-slot">${c.slotLabel}</div>
+            <div class="cert-logo-box">
+              <img src="${c.logo}" alt="${c.title}" onerror="this.style.display='none'; this.parentElement.textContent='Logo ${String(index + 1).padStart(2, '0')}';" />
+            </div>
+            <h2 class="cert-title" style="margin-top:0.75rem;">${c.title}</h2>
+            <p class="cert-issuer">${c.issuer}</p>
+          </div>
+          <div class="cert-actions">
+            <button type="button" class="btn btn-primary" data-zoom-index="${index}">Voir certification</button>
+            ${issuerLink}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    const modal = document.getElementById("zoomModal");
+    const zoomImg = document.getElementById("zoomImg");
+    const zoomLabel = document.getElementById("zoomLabel");
+    let scale = 1;
+
+    function applyZoom() {
+      zoomImg.style.transform = `scale(${scale})`;
+    }
+
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-zoom-index]");
+      if (!btn) return;
+      const item = certs[Number(btn.getAttribute("data-zoom-index"))];
+      if (!item) return;
+      scale = 1;
+      zoomLabel.textContent = `${item.title} — ${item.issuer}`;
+      zoomImg.src = item.certificateImage || item.logo;
+      applyZoom();
+      modal.classList.add("open");
+    });
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+      scale = Math.min(3, +(scale + 0.25).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById("zoomOut").addEventListener("click", () => {
+      scale = Math.max(0.5, +(scale - 0.25).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById("zoomReset").addEventListener("click", () => {
+      scale = 1;
+      applyZoom();
+    });
+    document.getElementById("zoomClose").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

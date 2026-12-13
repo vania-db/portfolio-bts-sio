@@ -1,0 +1,66 @@
+<!-- veille-technologique.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille technologique — Vania DB | BTS SIO SLAM E5</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/e5-core.css" />
+</head>
+<body>
+  <div class="fast-cursor" id="fastCursor" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="index.html">VANIA DB <span>BTS SIO SLAM · E5</span></a>
+    <nav>
+      <a href="parcours.html">Parcours</a>
+      <a href="tableau-synthese.html">Tableau</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="veille-technologique.html" class="active">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" data-lang-btn="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="es">ES</button>
+      <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="page-badge">FEEDLY / INOREADER · CURATION MANUELLE</span>
+      <h1>Veille technologique</h1>
+      <p>Flux collectés via Feedly ou Inoreader, filtrés et validés manuellement avant publication, accompagnés de mon analyse pour l'épreuve E5.</p>
+    </div>
+
+    <div id="veilleList" style="display:grid;gap:1rem;"></div>
+  </main>
+
+  <footer>Vania DB — Portfolio BTS SIO SLAM (Épreuve E5)</footer>
+
+  <script src="assets/js/e5-ui.js"></script>
+  <script>
+    // Ajoute ici uniquement les articles que tu as sélectionnés et analysés depuis Feedly / Inoreader.
+    const VALIDATED_ARTICLES = [
+      {
+        title: "Exemple d'article validé depuis Feedly / Inoreader",
+        source: "Feedly / Inoreader",
+        date: "2026",
+        topic: "Développement Web & Sécurité",
+        analysis: "Rédige ici ton résumé critique et l'intérêt pour ton parcours BTS SIO SLAM.",
+        url: ""
+      }
+    ];
+
+    document.getElementById("veilleList").innerHTML = VALIDATED_ARTICLES.map(a => `
+      <article class="card">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--violet-bright);">${a.topic} · ${a.date} · ${a.source}</div>
+        <h2 style="font-size:1.15rem;margin:0.4rem 0;">${a.title}</h2>
+        <p style="color:var(--text-muted);margin-bottom:0.8rem;">${a.analysis}</p>
+        ${a.url ? `<a class="btn btn-ghost" href="${a.url}" target="_blank" rel="noopener noreferrer">Lire la source ↗</a>` : ""}
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>

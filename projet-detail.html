@@ -1,0 +1,92 @@
+<!-- projet-detail.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche réalisation — Vania DB | BTS SIO SLAM E5</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/e5-core.css" />
+  <style>
+    .rubrique-list { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+    .rubrique-item {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 1rem 1.2rem;
+    }
+    .rubrique-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      color: var(--violet-bright); margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="fast-cursor" id="fastCursor" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="index.html">VANIA DB <span>BTS SIO SLAM · E5</span></a>
+    <nav>
+      <a href="parcours.html">Parcours</a>
+      <a href="tableau-synthese.html">Tableau</a>
+      <a href="realisations.html" class="active">Réalisations</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="veille-technologique.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" data-lang-btn="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="es">ES</button>
+      <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <main class="container" id="detailContainer"></main>
+
+  <footer>Vania DB — Portfolio BTS SIO SLAM (Épreuve E5)</footer>
+
+  <script src="assets/js/data-projects.js"></script>
+  <script src="assets/js/e5-ui.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    const projects = window.E5_PROJECTS || [];
+    const proj = projects.find(p => p.slug === slug) || projects[0];
+
+    const RUBRIQUES_11 = [
+      ["1. Contexte", proj.details.contexte],
+      ["2. Besoin", proj.details.besoin],
+      ["3. Objectifs", proj.details.objectifs],
+      ["4. Contribution personnelle", proj.details.contribution],
+      ["5. Méthodologie", proj.details.methodologie],
+      ["6. Environnement technique", proj.details.environnement],
+      ["7. Réalisation", proj.details.realisation],
+      ["8. Difficultés", proj.details.difficultes],
+      ["9. Résultats", proj.details.resultats],
+      ["10. Compétences", proj.details.competences],
+      ["11. Productions", proj.details.productions]
+    ];
+
+    const linksHtml = [
+      `<a class="btn btn-ghost" href="realisations.html">← Retour aux réalisations</a>`,
+      proj.demoUrl ? `<a class="btn btn-primary" href="${proj.demoUrl}" target="_blank" rel="noopener noreferrer">Voir en ligne / Démo ↗</a>` : "",
+      proj.secondaryDemoUrl ? `<a class="btn btn-ghost" href="${proj.secondaryDemoUrl}" target="_blank" rel="noopener noreferrer">Lien secondaire ↗</a>` : "",
+      proj.repoUrl ? `<a class="btn btn-ghost" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer">Code GitHub ↗</a>` : ""
+    ].join(" ");
+
+    document.getElementById("detailContainer").innerHTML = `
+      <div class="page-head">
+        <span class="page-badge">FICHE UNIFORME E5 · ${proj.competences.join(" · ")}</span>
+        <h1>${proj.title}</h1>
+        <div style="margin-top:1rem;display:flex;gap:0.6rem;flex-wrap:wrap;">${linksHtml}</div>
+      </div>
+      <div class="rubrique-list">
+        ${RUBRIQUES_11.map(([label, val]) => `
+          <div class="rubrique-item">
+            <div class="rubrique-label">${label}</div>
+            <div>${val || "À compléter"}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  </script>
+</body>
+</html>

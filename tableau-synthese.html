@@ -1,0 +1,102 @@
+<!-- tableau-synthese.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de synthèse — Vania DB | BTS SIO SLAM E5</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/e5-core.css" />
+  <style>
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border-subtle); padding: 0.75rem; text-align: left; }
+    th { background: rgba(139, 92, 246, 0.14); color: var(--violet-bright); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="fast-cursor" id="fastCursor" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="index.html">VANIA DB <span>BTS SIO SLAM · E5</span></a>
+    <nav>
+      <a href="parcours.html">Parcours</a>
+      <a href="tableau-synthese.html" class="active">Tableau</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="veille-technologique.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" data-lang-btn="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="es">ES</button>
+      <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="page-badge">BLOC 1 · COMPÉTENCES B1.1 À B1.6</span>
+      <h1>Tableau de synthèse</h1>
+      <p>Mise en relation des réalisations avec les 6 compétences officielles du Bloc 1. Place ton fichier Excel officiel et tes justificatifs dans <code>assets/docs/</code> pour la copie locale et l'examen.</p>
+    </div>
+
+    <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+      <a class="btn btn-primary" href="assets/docs/tableau-de-synthese-e5.xlsx" download>Télécharger Tableau Excel (.xlsx)</a>
+      <a class="btn btn-ghost" href="assets/docs/attestations-et-justificatifs.zip" download>Justificatifs &amp; Attestations</a>
+    </div>
+
+    <div class="card">
+      <h2>Référentiel des 6 compétences du Bloc 1</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Code</th><th>Compétence officielle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>B1.1</strong></td><td>Gérer le patrimoine informatique</td></tr>
+            <tr><td><strong>B1.2</strong></td><td>Répondre aux incidents et aux demandes d'assistance et d'évolution</td></tr>
+            <tr><td><strong>B1.3</strong></td><td>Développer la présence en ligne de l'organisation</td></tr>
+            <tr><td><strong>B1.4</strong></td><td>Travailler en mode projet</td></tr>
+            <tr><td><strong>B1.5</strong></td><td>Mettre à disposition des utilisateurs un service informatique</td></tr>
+            <tr><td><strong>B1.6</strong></td><td>Organiser son développement professionnel</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.25rem;">
+      <h2>Réalisations &amp; compétences mobilisées</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Réalisation</th>
+              <th>Période</th>
+              <th>B1.1</th>
+              <th>B1.2</th>
+              <th>B1.3</th>
+              <th>B1.4</th>
+              <th>B1.5</th>
+              <th>B1.6</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>Vania DB — Portfolio BTS SIO SLAM (Épreuve E5)</footer>
+
+  <script src="assets/js/data-projects.js"></script>
+  <script src="assets/js/e5-ui.js"></script>
+  <script>
+    const codes = ["B1.1", "B1.2", "B1.3", "B1.4", "B1.5", "B1.6"];
+    const body = document.getElementById("matrixBody");
+    body.innerHTML = (window.E5_PROJECTS || []).map(p => {
+      const cells = codes.map(c => `<td>${p.competences.includes(c) ? "✓" : ""}</td>`).join("");
+      return `<tr><td><a href="projet-detail.html?slug=${encodeURIComponent(p.slug)}" style="color:var(--violet-bright);">${p.title}</a></td><td>${p.year}</td>${cells}</tr>`;
+    }).join("");
+  </script>
+</body>
+</html>
